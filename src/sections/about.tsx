@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Terminal } from "lucide-react";
+import Image from "next/image";
 
 export function AboutSection() {
   return (
@@ -14,11 +14,18 @@ export function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="md:col-span-4"
+            className="md:col-span-4 w-full h-full"
           >
-            <div className="aspect-square rounded-2xl bg-background border border-border flex items-center justify-center relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50"></div>
-              <Terminal size={64} className="text-primary/40 group-hover:scale-110 transition-transform duration-500" />
+            <div className="rounded-2xl bg-surface border-2 border-primary/20 relative overflow-hidden group shadow-[0_0_30px_rgba(249,115,22,0.1)] w-full">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50 z-10 transition-opacity duration-300 group-hover:opacity-0 mix-blend-overlay"></div>
+              <Image 
+                src="/profile.jpg"
+                alt="Jerome Philip John"
+                width={600}
+                height={800}
+                className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500"
+                priority
+              />
             </div>
           </motion.div>
 

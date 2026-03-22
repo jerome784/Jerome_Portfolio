@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, Trophy, FolderDot, BookOpen } from "lucide-react";
+import { GraduationCap, Trophy, BookOpen } from "lucide-react";
 
 export function EducationSection() {
   const containerVariants = {
@@ -136,24 +136,6 @@ export function EducationSection() {
                   </motion.div>
                 </div>
               </div>
-
-            {/* Additional Projects */}
-            <motion.div variants={itemVariants}>
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-lg bg-background border border-border flex items-center justify-center text-primary">
-                  <FolderDot size={20} />
-                </div>
-                <h2 className="text-3xl font-bold tracking-tight text-foreground">Additional Projects</h2>
-              </div>
-              <div className="rounded-xl bg-card border border-border p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-foreground mb-2">Smart Expense Tracker</h3>
-                <span className="text-xs font-medium text-muted-foreground mb-4 block uppercase tracking-wider">Java, JavaFX, JDBC, MySQL, MVC</span>
-                <p className="text-muted-foreground text-sm space-y-2">
-                  <span className="block">• Engineered a complete desktop-based financial management system with secure authentication, real-time tracking, and budget monitoring.</span>
-                  <span className="block">• Optimized persistence layer using normalized MySQL schema and consistent validation rules for absolute data integrity.</span>
-                </p>
-              </div>
-            </motion.div>
 
           </motion.div>
         </div>

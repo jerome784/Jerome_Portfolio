@@ -1,50 +1,73 @@
 "use client";
 
 import { Container } from "@/components/ui/container";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Terminal } from "lucide-react";
 import { TerminalLogs } from "@/components/terminal-logs";
+import { useState, useEffect } from "react";
+
+const ROLES = ["Cloud Engineer", "DevOps Engineer", "MLOps Engineer"];
 
 export function HeroSection() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="relative pt-32 pb-16 md:pt-48 md:pb-32 overflow-hidden bg-background">
       <Container className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
           
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs sm:text-sm font-mono mb-8"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
-              </span>
-              System Status: Deploying resilient infrastructure
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-              className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight text-foreground"
+              className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight mb-5 leading-[1.1] text-foreground"
             >
-              Automating <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-text-gradient">
-                Scalable Systems
-              </span>
+              Jerome Philip John
             </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+              className="text-2xl md:text-4xl font-mono font-bold mb-8 flex items-center h-12"
+            >
+              <span className="text-muted-foreground/50 mr-4 font-light">&gt;</span>
+              <div className="relative overflow-hidden inline-flex">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={roleIndex}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.3 }}
+                    className="text-primary inline-block drop-shadow-sm"
+                  >
+                    {ROLES[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+              <motion.span 
+                animate={{ opacity: [1, 0] }}
+                transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                className="w-3 md:w-4 h-8 md:h-10 bg-primary ml-2 rounded-sm shadow-[0_0_12px_rgba(249,115,22,0.8)]"
+              />
+            </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
               className="text-lg md:text-xl text-foreground/70 mb-10 max-w-xl"
             >
-              Hi, I&apos;m <span className="font-semibold text-foreground">Jerome Philip John</span>. 
-              A Cloud & DevOps Engineer and AI/ML Enthusiast. Building reliable CI/CD pipelines, containerized architectures, and applied MLOps systems for production scale.
+              Building reliable CI/CD pipelines, reproducible containerized architectures, and applied MLOps systems for production scale.
             </motion.p>
 
             <motion.div
