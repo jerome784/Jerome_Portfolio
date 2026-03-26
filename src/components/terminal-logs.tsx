@@ -51,17 +51,17 @@ export function TerminalLogs() {
   return (
     <div className="w-full max-w-lg mx-auto bg-[#0a0a0a] border border-border rounded-xl overflow-hidden shadow-[0_0_30px_rgba(249,115,22,0.15)] font-mono text-[10px] sm:text-xs">
       {/* Terminal Header */}
-      <div className="flex items-center px-4 py-3 bg-[#111] border-b border-border gap-2">
-        <div className="flex gap-1.5">
+      <div className="relative z-10 flex items-center px-4 py-3 bg-[#111] border-b border-border gap-2 shadow-sm">
+        <div className="flex gap-1.5 shrink-0">
           <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
           <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
           <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
         </div>
-        <span className="ml-3 text-muted-foreground text-[10px] tracking-widest font-semibold uppercase">jerome@production-server:~</span>
+        <span className="ml-3 text-muted-foreground text-[10px] tracking-widest font-semibold uppercase truncate">jerome@production-server:~</span>
       </div>
       
       {/* Terminal Body */}
-      <div className="p-5 h-[220px] flex flex-col justify-end bg-gradient-to-b from-[#0a0a0a] to-[#0d0d0d]">
+      <div className="p-5 h-[240px] flex flex-col justify-end bg-gradient-to-b from-[#0a0a0a] to-[#0d0d0d] relative z-0 overflow-hidden">
         <AnimatePresence initial={false}>
           {activeLogs.map((log) => (
             <motion.div

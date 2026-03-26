@@ -5,6 +5,7 @@ import { TechStackSection } from "@/sections/techstack";
 import { CaseStudySection } from "@/sections/casestudy";
 import { CertificationsSection } from "@/sections/certifications";
 import { EducationSection } from "@/sections/education";
+import { ContactSection } from "@/sections/contact";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <CaseStudySection />
       <CertificationsSection />
       <EducationSection />
+      <ContactSection />
     </main>
   );
 }

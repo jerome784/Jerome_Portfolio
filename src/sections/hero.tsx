@@ -1,7 +1,7 @@
 "use client";
 
 import { Container } from "@/components/ui/container";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Terminal } from "lucide-react";
 import { TerminalLogs } from "@/components/terminal-logs";
 import { useState, useEffect } from "react";
@@ -9,14 +9,30 @@ import { useState, useEffect } from "react";
 const ROLES = ["Cloud Engineer", "DevOps Engineer", "MLOps Engineer"];
 
 export function HeroSection() {
+  const [text, setText] = useState("");
   const [roleIndex, setRoleIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
+    const currentRole = ROLES[roleIndex];
+    const typingSpeed = isDeleting ? 40 : 100;
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting && text === currentRole) {
+        // Pause at the end before starting to delete
+        setTimeout(() => setIsDeleting(true), 2000);
+      } else if (isDeleting && text === "") {
+        // Move to the next word
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      } else {
+        // Add or remove one character
+        setText(currentRole.substring(0, isDeleting ? text.length - 1 : text.length + 1));
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting, roleIndex]);
 
   return (
     <section className="relative pt-32 pb-16 md:pt-48 md:pb-32 overflow-hidden bg-background">
@@ -40,25 +56,11 @@ export function HeroSection() {
               className="text-2xl md:text-4xl font-mono font-bold mb-8 flex items-center h-12"
             >
               <span className="text-muted-foreground/50 mr-4 font-light">&gt;</span>
-              <div className="relative overflow-hidden inline-flex">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={roleIndex}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.3 }}
-                    className="text-primary inline-block drop-shadow-sm"
-                  >
-                    {ROLES[roleIndex]}
-                  </motion.span>
-                </AnimatePresence>
+              <div className="relative inline-flex min-h-[40px]">
+                 <span className="text-primary inline-block drop-shadow-sm">
+                    {text}
+                 </span>
               </div>
-              <motion.span 
-                animate={{ opacity: [1, 0] }}
-                transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                className="w-3 md:w-4 h-8 md:h-10 bg-primary ml-2 rounded-sm shadow-[0_0_12px_rgba(249,115,22,0.8)]"
-              />
             </motion.div>
 
             <motion.p
@@ -74,17 +76,17 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+              className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto lg:justify-start"
             >
-              <a href="https://github.com/jerome784" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-8 py-3.5 bg-foreground text-background rounded-lg font-medium hover:bg-foreground/90 hover:-translate-y-1 transition-all duration-300 text-center border border-transparent shadow-sm">
+              <a href="/FinalGeneralCV2.pdf" download="Jerome_Philip_John_CV.pdf" className="w-full sm:w-auto px-8 py-3.5 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary-light hover:-translate-y-1 transition-all duration-300 text-center shadow-[0_0_15px_rgba(249,115,22,0.4)]">
+                Download CV
+              </a>
+              <a href="#contact" className="w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 bg-surface border border-border text-foreground hover:bg-surface/80 hover:-translate-y-1 transition-all duration-300 rounded-lg font-medium shadow-sm">
+                <Terminal className="w-4 h-4 text-primary" />
+                Contact Me
+              </a>
+              <a href="https://github.com/jerome784" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 bg-transparent border border-border text-foreground hover:bg-accent/50 hover:-translate-y-1 transition-all duration-300 rounded-lg font-medium shadow-sm">
                 View GitHub
-              </a>
-              <a href="mailto:jerinjerome22@gmail.com" className="w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 bg-transparent border border-border text-foreground hover:bg-accent/50 hover:-translate-y-1 transition-all duration-300 rounded-lg font-medium shadow-sm">
-                <Terminal className="w-4 h-4 text-muted-foreground" />
-                Email Me
-              </a>
-              <a href="https://www.linkedin.com/in/jerome-john-8b7ab8288/" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 bg-transparent border border-border text-foreground hover:bg-accent/50 hover:-translate-y-1 transition-all duration-300 rounded-lg font-medium shadow-sm">
-                LinkedIn
               </a>
             </motion.div>
           </div>
