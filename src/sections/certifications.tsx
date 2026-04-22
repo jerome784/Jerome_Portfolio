@@ -75,6 +75,33 @@ export function CertificationsSection() {
                 </div>
               </div>
             </motion.div>
+
+            {/* AWS Solutions Architect Certification Card */}
+            <motion.div variants={itemVariants} className="bg-card border border-border rounded-2xl p-6 relative overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl -mt-10 -mr-10 pointer-events-none"></div>
+              
+              <div className="flex justify-between items-start mb-6 relative z-10">
+                <div className="w-16 h-16 bg-[#232F3E] rounded-xl flex items-center justify-center shadow-sm border border-white/10">
+                  <FaAws size={36} className="text-[#FF9900]" />
+                </div>
+                <div className="flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full border border-primary/20">
+                  <span>Active</span>
+                  <ShieldCheck size={14} />
+                </div>
+              </div>
+
+              <div className="relative z-10">
+                <h4 className="font-bold text-lg text-foreground mb-1 leading-tight">AWS Certified Solutions Architect – Associate</h4>
+                <p className="text-xs text-muted-foreground font-mono mb-6">(SAA-C03)</p>
+
+                <div className="flex items-center justify-between pt-4 border-t border-border mt-auto">
+                  <span className="text-sm text-muted-foreground">Issued <strong className="text-foreground">2026</strong></span>
+                  <a href="https://drive.google.com/drive/u/0/folders/17grSWJHJ3YrHtlCkgfhwFcfXc63av7TT" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary hover:text-primary-light flex items-center gap-1.5 transition-colors">
+                    Verify <ExternalLink size={14} />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
 
