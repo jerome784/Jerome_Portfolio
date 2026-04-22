@@ -78,7 +78,7 @@ export function HeroSection() {
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
               className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto lg:justify-start"
             >
-              <a href="/FinalGeneralCV2.pdf" download="Jerome_Philip_John_CV.pdf" className="w-full sm:w-auto px-8 py-3.5 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary-light hover:-translate-y-1 transition-all duration-300 text-center shadow-[0_0_15px_rgba(249,115,22,0.4)]">
+              <a href="/MYCV.pdf" download="Jerome_Philip_John_CV.pdf" className="w-full sm:w-auto px-8 py-3.5 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary-light hover:-translate-y-1 transition-all duration-300 text-center shadow-[0_0_15px_rgba(249,115,22,0.4)]">
                 Download CV
               </a>
               <a href="#contact" className="w-full sm:w-auto px-8 py-3.5 flex items-center justify-center gap-2 bg-surface border border-border text-foreground hover:bg-surface/80 hover:-translate-y-1 transition-all duration-300 rounded-lg font-medium shadow-sm">
